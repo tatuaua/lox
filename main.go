@@ -60,6 +60,14 @@ func error(line int, message string) {
 	report(line, "", message)
 }
 
+func tokenError(token Token, message string) {
+	if token.tokenType == EOF {
+		report(token.line, " at end", message)
+	} else {
+		report(token.line, " at '"+token.lexeme+"'", message)
+	}
+}
+
 func report(line int, where string, message string) {
 	fmt.Fprintf(os.Stderr, "[line %d] Error%s: %s\n", line, where, message)
 	hadError = true
